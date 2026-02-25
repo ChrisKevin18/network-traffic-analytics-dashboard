@@ -20,11 +20,23 @@ function generateTrafficData() {
 
     const total = browsing + streaming + downloads;
 
+    const users = [];
+
+    const count = Math.floor(Math.random() * 5) + 1;
+
+    for (let i = 0; i < count; i++) {
+        users.push({
+            ip: `192.168.0.${Math.floor(Math.random() * 255)}`,
+            usage: Math.floor(Math.random() * 20) + " Mbps"
+        });
+    }
+
     return {
         browsing,
         streaming,
         downloads,
-        total
+        total,
+        users
     };
 }
 

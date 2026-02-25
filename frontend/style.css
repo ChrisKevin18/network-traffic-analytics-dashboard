@@ -29,3 +29,17 @@ h1 {
     margin: 10px;
     box-shadow: 0 8px 20px rgba(0,0,0,0.3);
 }
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+th {
+    background: rgba(255,255,255,0.1);
+}

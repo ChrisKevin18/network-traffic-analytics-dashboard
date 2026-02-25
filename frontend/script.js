@@ -56,3 +56,13 @@ socket.on("trafficData", (data) => {
     historyChart.data.datasets[0].data = historyData;
     historyChart.update();
 });
+const tbody = document.querySelector("#usersTable tbody");
+tbody.innerHTML = "";
+
+data.users.forEach(user => {
+    const row = `<tr>
+        <td>${user.ip}</td>
+        <td>${user.usage}</td>
+    </tr>`;
+    tbody.innerHTML += row;
+});
