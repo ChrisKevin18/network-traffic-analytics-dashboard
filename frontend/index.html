@@ -1,51 +1,50 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>WiFi Traffic Analyzer</title>
+    <title>Smart WiFi Traffic Analyzer</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="container">
-    <h1>Smart WiFi Traffic Analyzer</h1>
+<!-- LOGIN SCREEN -->
+<div id="loginPage" class="login-container">
+    <h2>Admin Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="loginError"></p>
+</div>
 
-    <div class="cards">
-        <div class="card">
-            <h2>Total Bandwidth</h2>
-            <p id="total">0 Mbps</p>
-        </div>
+<!-- DASHBOARD -->
+<div id="dashboard" style="display:none;">
 
-        <div class="card">
-            <h2>Browsing</h2>
-            <p id="browsing">0 Mbps</p>
-        </div>
+<h1>Smart WiFi Traffic Analytics Dashboard</h1>
 
-        <div class="card">
-            <h2>Streaming</h2>
-            <p id="streaming">0 Mbps</p>
-        </div>
+<button onclick="exportCSV()" class="export-btn">Export Analytics CSV</button>
 
-        <div class="card">
-            <h2>Downloads</h2>
-            <p id="downloads">0 Mbps</p>
-        </div>
-    </div>
+<div id="alertBox" class="alert hidden">
+    ⚠ High Bandwidth Usage Detected!
+</div>
 
-    <canvas id="trafficChart"></canvas>
-    
-    <h2>Bandwidth History</h2>
+<div class="cards">
+    <div class="card"><h2>Total</h2><p id="total">0 Mbps</p></div>
+    <div class="card"><h2>Browsing</h2><p id="browsing">0 Mbps</p></div>
+    <div class="card"><h2>Streaming</h2><p id="streaming">0 Mbps</p></div>
+    <div class="card"><h2>Downloads</h2><p id="downloads">0 Mbps</p></div>
+</div>
+
+<h2>📊 Analytics</h2>
+<div class="analytics">
+    <div class="analytic-box">Moving Avg: <span id="movingAvg">0</span></div>
+    <div class="analytic-box">Peak: <span id="peak">0</span></div>
+    <div class="analytic-box">Forecast: <span id="forecast">0</span></div>
+    <div class="analytic-box">Anomaly Score: <span id="anomaly">0</span></div>
+</div>
+
+<div class="chart-container">
     <canvas id="historyChart"></canvas>
-    
-    <h2>Active Users</h2>
-    <table id="usersTable">
-        <thead>
-            <tr>
-                <th>IP Address</th>
-                <th>Usage</th>
-            </tr>
-        </thead>
-        <tbody></tbody>
-    </table>
+</div>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

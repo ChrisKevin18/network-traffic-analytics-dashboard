@@ -7,12 +7,17 @@ const app = express();
 app.use(cors());
 
 const server = http.createServer(app);
+
 const io = new Server(server, {
-    cors: { origin: "*" }
+    cors: {
+        origin: "*",
+        methods: ["GET", "POST"]
+    }
 });
 
 const PORT = 5000;
 
+// Function to generate simulated traffic data
 function generateTrafficData() {
     const browsing = Math.floor(Math.random() * 50);
     const streaming = Math.floor(Math.random() * 50);
@@ -21,7 +26,6 @@ function generateTrafficData() {
     const total = browsing + streaming + downloads;
 
     const users = [];
-
     const count = Math.floor(Math.random() * 5) + 1;
 
     for (let i = 0; i < count; i++) {
@@ -40,15 +44,22 @@ function generateTrafficData() {
     };
 }
 
+// Socket connection
 io.on("connection", (socket) => {
     console.log("Client connected");
 
-    setInterval(() => {
+    const interval = setInterval(() => {
         const data = generateTrafficData();
         socket.emit("trafficData", data);
     }, 2000);
+
+    socket.on("disconnect", () => {
+        console.log("Client disconnected");
+        clearInterval(interval);
+    });
 });
 
+// Start server
 server.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+    console.log(`🚀 Server running on http://localhost:${PORT}`);
 });
