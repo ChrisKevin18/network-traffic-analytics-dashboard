@@ -72,6 +72,26 @@ Designed as a Computer Networks + Data Analytics integrated system.
 
 ---
 
+📈 Future Improvements
+
+Database integration (PostgreSQL)
+
+JWT authentication
+
+ML-based anomaly detection
+
+Cloud deployment (AWS)
+
+---
+
+👨‍💻 Author
+
+Chris Kevin
+BTech CSE (Data Analytics)
+Aspiring Data Analyst
+
+---
+
 ## ▶ How to Run
 
 ### 1️⃣ Clone Repository
